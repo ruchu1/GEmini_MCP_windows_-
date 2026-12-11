@@ -1,0 +1,41 @@
+/* Theme: 星穹 · 天空蓝 (celestia-starlight) */
+:root {
+  --bg-stage: #5F86B4;
+  --bg-stage-grad: radial-gradient(circle at 18% 12%, rgba(214, 234, 255, 0.34), transparent 46%),
+                   radial-gradient(circle at 86% 84%, rgba(242, 224, 184, 0.24), transparent 44%),
+                   linear-gradient(155deg, #4E76A6 0%, #6A94C4 52%, #86AED6 100%);
+  --bg-window: rgba(48, 74, 108, 0.84);
+  --bg-sidebar: rgba(42, 66, 98, 0.80);
+  --bg-surface: rgba(62, 92, 130, 0.78);
+  --bg-surface-soft: rgba(56, 84, 120, 0.74);
+  --bg-inset: rgba(38, 60, 90, 0.72);
+  --hero-bg: linear-gradient(135deg, rgba(72, 105, 146, 0.88) 0%, rgba(56, 86, 124, 0.88) 60%, rgba(88, 102, 132, 0.85) 100%);
+  --border-subtle: rgba(214, 228, 246, 0.22);
+  --border-strong: rgba(235, 214, 168, 0.48);
+  --border-sky: rgba(182, 212, 246, 0.26);
+  --text-primary: #F5F9FF;
+  --text-secondary: #D4E4F7;
+  --text-muted: #A9C2DE;
+  --accent: #95C4F2;
+  --accent-hover: #A8D0F7;
+  --accent-soft: rgba(149, 196, 242, 0.18);
+  --accent-fg: #1F3552;
+  --gold: #E8D5A8;
+  --gold-soft: rgba(250, 245, 232, 0.14);
+  --cream-active: rgba(250, 245, 232, 0.14);
+  --btn-gold-bg: linear-gradient(135deg, rgba(250, 245, 232, 0.20) 0%, rgba(250, 245, 232, 0.14) 100%);
+  --btn-gold-hover: linear-gradient(135deg, rgba(250, 245, 232, 0.28) 0%, rgba(250, 245, 232, 0.20) 100%);
+  --btn-gold-fg: #FAF5E8;
+  --btn-gold-border: rgba(238, 224, 192, 0.40);
+  --ok: #9DC8F0;
+  --ok-soft: rgba(157, 200, 240, 0.18);
+  --warn: #E8C584;
+  --warn-soft: rgba(232, 197, 132, 0.18);
+  --danger: #F098A2;
+  --danger-soft: rgba(240, 152, 162, 0.16);
+  --shadow-window: 0 34px 86px -20px rgba(28, 52, 84, 0.45), 0 0 0 1px rgba(220, 236, 255, 0.22) inset;
+  --radius-window: 24px;
+  --radius-card: 18px;
+  --pillar-color: #CFE4FA;
+  --pillar-opacity: 0.22;
+}

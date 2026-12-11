@@ -1,0 +1,12 @@
+{
+  "id": "celestia-starlight",
+  "name": "星穹 · 天空蓝",
+  "shortName": "星穹",
+  "author": "gemini-desktop-devkit",
+  "version": "1.0.0",
+  "desc": "柔雾苍穹天空蓝底色衬月白微光与淡金星轨，告别厚重深蓝，通透柔和。",
+  "swatches": ["#5F86B4", "#3E5C82", "#95C4F2", "#E8D5A8"],
+  "defaultAccent": "#95C4F2",
+  "defaultRadius": 18,
+  "entryCss": "tokens.css"
+}

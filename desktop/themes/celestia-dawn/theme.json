@@ -1,0 +1,12 @@
+{
+  "id": "celestia-dawn",
+  "name": "晨曦 · 破晓",
+  "shortName": "晨曦",
+  "author": "gemini-desktop-devkit",
+  "version": "1.0.0",
+  "desc": "破晓云桥的柔和霞光粉金与雾霭天蓝，轻盈温润，适合清晨与黄昏使用。",
+  "swatches": ["#F7E5DC", "#FBF4EA", "#7FAAD8", "#BC996C"],
+  "defaultAccent": "#7FAAD8",
+  "defaultRadius": 18,
+  "entryCss": "tokens.css"
+}

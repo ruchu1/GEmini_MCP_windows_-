@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gemini-desktop-devkit"
+version = "1.2.0"
+description = "Universal fast development engine, 7 global skills with 3-Hop Static Audit Radar, Slice+1 & Ratchet Guardrails, zero-popup MCP suite, and CUA-powered automated installer for macOS Gemini.app."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.2.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+gemini-devkit = "installer.gemini_devkit_setup:main"
+dev-turbo = "engine.dev_turbo:main"
+swarm-ctl = "engine.swarm_ctl:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["engine*", "installer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

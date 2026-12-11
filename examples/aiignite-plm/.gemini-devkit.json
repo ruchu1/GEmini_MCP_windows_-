@@ -1,0 +1,38 @@
+{
+  "project_name": "AIIgnitePLM",
+  "map_output": "docs/AI_MAP.md",
+  "skill_roots": [
+    ".claude/skills",
+    ".cursor/skills",
+    ".trae/skills"
+  ],
+  "doc_roots": [
+    "docs",
+    "AGENTS.md"
+  ],
+  "ignore_dirs": [
+    ".git",
+    "node_modules",
+    ".venv",
+    "venv",
+    "dist",
+    "build",
+    "__pycache__",
+    "backups",
+    "outputs",
+    "offline-packages",
+    "platform",
+    ".tmp_agent"
+  ],
+  "hooks": {
+    "design_pack_cmd": "python3 scripts/plm_turbo.py design-pack {keywords} {files_flag}",
+    "audit_pack_cmd": "python3 scripts/plm_turbo.py audit-pack {targets}",
+    "verify_cmd": "python3 scripts/plm_turbo.py verify --strict-lines {files} {pytest_flag} {vitest_flag}"
+  },
+  "guardrails": {
+    "max_new_file_lines": 1000,
+    "monolith_baseline": "scripts/monolith_line_baseline.json",
+    "forbid_ts_any": true,
+    "check_ts_relative_imports": true
+  }
+}

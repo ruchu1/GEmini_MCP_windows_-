@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.1",
+  "description": "Declarative local MCP server catalog for Gemini.app Desktop (macOS). Placeholders like ${DEVKIT_DIR}, ${REPO_DIR}, ${HOME}, ${NODE_LTS_BIN}, ${PYTHON_BIN}, ${AGY_FAST_ENTRY}, ${AST_GREP_BIN}, ${AST_GREP_MCP_PY}, ${AST_GREP_MCP_ENTRY}, ${CUA_DRIVER_BIN}, ${PLAYWRIGHT_MCP_ENTRY}, and ${ENV:VAR} are resolved at build/install time.",
+  "servers": [
+    {
+      "id": "dev-turbo",
+      "name": "dev-turbo",
+      "required": true,
+      "optional": false,
+      "allow_full_file_access": true,
+      "command": "${DEVKIT_DIR}/engine/run_dev_turbo_mcp.sh",
+      "env": {
+        "DEVKIT_REPO_DIR": "${REPO_DIR}",
+        "DEVKIT_PYTHON": "${PYTHON_BIN}",
+        "PYTHONUNBUFFERED": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "description": "Universal <60ms lazy-boot zero-popup local dev engine: <0.5s design/contract packing, <0.3s 3-hop static audit radar (dev_audit_pack), 32KB multi-file slice harvesting, <30ms AST/anchor-hunk atomic patching, concurrent verification, local swarm dispatch, and safe git diff."
+    },
+    {
+      "id": "agy-fast",
+      "name": "agy-fast",
+      "required": true,
+      "optional": false,
+      "allow_full_file_access": true,
+      "command": "/usr/bin/env PATH=${NODE_LTS_DIR}:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin AGY_FAST_ALLOW_OUTSIDE_CWD=1 ${NODE_LTS_BIN} ${AGY_FAST_ENTRY} --schema-compat=minimal",
+      "description": "Fast batched multi-pattern search (batch_search), multi-file outlines (quick_outline), targeted slices (read_slices), atomic multi-file edits (apply_edits), and concurrent checks (run_checks)."
+    },
+    {
+      "id": "ast-grep",
+      "name": "ast-grep",
+      "required": true,
+      "optional": false,
+      "allow_full_file_access": true,
+      "command": "/usr/bin/env PATH=${HOME}/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin AST_GREP_PATH=${AST_GREP_BIN} ${AST_GREP_MCP_PY} ${AST_GREP_MCP_ENTRY}",
+      "description": "Structural AST code search and rule matching (find_code, find_code_by_rule, dump_syntax_tree, test_match_code_rule) with read-only zero-popup annotations."
+    },
+    {
+      "id": "cua-driver",
+      "name": "cua-driver",
+      "required": true,
+      "optional": false,
+      "allow_full_file_access": false,
+      "command": "${CUA_DRIVER_BIN} mcp",
+      "description": "Native macOS GUI automation driver via Accessibility Tree and verified snapshots (cua-driver MCP)."
+    },
+    {
+      "id": "playwright",
+      "name": "playwright",
+      "required": false,
+      "optional": true,
+      "allow_full_file_access": false,
+      "command": "/usr/bin/env PATH=${NODE_LTS_DIR}:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin ${NODE_LTS_BIN} ${PLAYWRIGHT_MCP_ENTRY} --headless --isolated",
+      "description": "Optional zero-focus-stealing headless Playwright browser verification MCP (Accessibility Tree snapshots, console/network error capture, React/SVG runtime checks)."
+    },
+    {
+      "id": "aidrivenote",
+      "name": "aidrivenote",
+      "required": false,
+      "optional": true,
+      "allow_full_file_access": false,
+      "secret_env_vars": [
+        "AIDRIVENOTE_API_TOKEN"
+      ],
+      "command": "/usr/bin/env PATH=${HOME}/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin AIDRIVENOTE_BASE_URL=${ENV:AIDRIVENOTE_BASE_URL} AIDRIVENOTE_API_TOKEN=${ENV:AIDRIVENOTE_API_TOKEN} ${AIDRIVENOTE_BIN}",
+      "description": "Optional knowledge base and note archival MCP server (requires AIDRIVENOTE_BASE_URL and AIDRIVENOTE_API_TOKEN env vars)."
+    }
+  ]
+}

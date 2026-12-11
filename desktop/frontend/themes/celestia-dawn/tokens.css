@@ -1,0 +1,39 @@
+/* Theme: 晨曦 · 破晓 (celestia-dawn) */
+:root {
+  --bg-stage: #F4E7DF;
+  --bg-stage-grad: linear-gradient(150deg, #E7DEF3 0%, #F7E5DC 48%, #FDF8F2 88%);
+  --bg-window: rgba(255, 252, 250, 0.90);
+  --bg-sidebar: rgba(252, 247, 243, 0.82);
+  --bg-surface: rgba(255, 255, 255, 0.92);
+  --bg-surface-soft: rgba(253, 248, 244, 0.80);
+  --bg-inset: rgba(247, 239, 234, 0.74);
+  --hero-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(252, 242, 237, 0.93) 55%, rgba(242, 236, 250, 0.92) 100%);
+  --border-subtle: rgba(208, 166, 136, 0.26);
+  --border-strong: rgba(208, 162, 124, 0.48);
+  --border-sky: rgba(176, 154, 206, 0.24);
+  --text-primary: #342B3A;
+  --text-secondary: #6E6078;
+  --text-muted: #9D90A8;
+  --accent: #7FAAD8;
+  --accent-hover: #6D99C9;
+  --accent-soft: rgba(127, 170, 216, 0.14);
+  --accent-fg: #FFFFFF;
+  --gold: #BC996C;
+  --gold-soft: #FBF4EA;
+  --cream-active: #FBF4EA;
+  --btn-gold-bg: linear-gradient(135deg, #FDF9F3 0%, #FBF4EA 100%);
+  --btn-gold-hover: linear-gradient(135deg, #FBF4EA 0%, #F5E9D9 100%);
+  --btn-gold-fg: #7F6749;
+  --btn-gold-border: rgba(208, 168, 124, 0.42);
+  --ok: #C99A72;
+  --ok-soft: rgba(201, 154, 114, 0.15);
+  --warn: #CFA05E;
+  --warn-soft: rgba(207, 160, 94, 0.14);
+  --danger: #D17882;
+  --danger-soft: rgba(209, 120, 130, 0.12);
+  --shadow-window: 0 32px 84px -20px rgba(112, 78, 92, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.88) inset;
+  --radius-window: 24px;
+  --radius-card: 18px;
+  --pillar-color: #CCAAC2;
+  --pillar-opacity: 0.22;
+}

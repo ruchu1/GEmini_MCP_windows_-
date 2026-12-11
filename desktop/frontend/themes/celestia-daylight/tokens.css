@@ -1,0 +1,39 @@
+/* Theme: 白昼 · 云海 (celestia-daylight) */
+:root {
+  --bg-stage: #E4EEF8;
+  --bg-stage-grad: linear-gradient(155deg, #D8E9FA 0%, #EDF4FC 44%, #FAFBFD 78%, #F6F0E4 100%);
+  --bg-window: rgba(251, 253, 255, 0.90);
+  --bg-sidebar: rgba(245, 249, 254, 0.82);
+  --bg-surface: rgba(255, 255, 255, 0.92);
+  --bg-surface-soft: rgba(247, 250, 255, 0.82);
+  --bg-inset: rgba(238, 245, 252, 0.72);
+  --hero-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(239, 247, 255, 0.93) 58%, rgba(250, 245, 232, 0.94) 100%);
+  --border-subtle: rgba(196, 174, 126, 0.26);
+  --border-strong: rgba(202, 176, 118, 0.48);
+  --border-sky: rgba(140, 182, 224, 0.26);
+  --text-primary: #2A3646;
+  --text-secondary: #5E7087;
+  --text-muted: #8B9BB0;
+  --accent: #6FA6DC;
+  --accent-hover: #5C95CE;
+  --accent-soft: rgba(111, 166, 220, 0.13);
+  --accent-fg: #FFFFFF;
+  --gold: #B59B69;
+  --gold-soft: #FAF5E8;
+  --cream-active: #FAF5E8;
+  --btn-gold-bg: linear-gradient(135deg, #FCF9F2 0%, #FAF5E8 100%);
+  --btn-gold-hover: linear-gradient(135deg, #FAF5E8 0%, #F4ECDB 100%);
+  --btn-gold-fg: #7D6A46;
+  --btn-gold-border: rgba(202, 176, 118, 0.44);
+  --ok: #73A8DC;
+  --ok-soft: rgba(115, 168, 220, 0.14);
+  --warn: #CCA05C;
+  --warn-soft: rgba(204, 160, 92, 0.14);
+  --danger: #D47882;
+  --danger-soft: rgba(212, 120, 130, 0.12);
+  --shadow-window: 0 32px 84px -20px rgba(72, 108, 148, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.88) inset;
+  --radius-window: 24px;
+  --radius-card: 18px;
+  --pillar-color: #A4C4E6;
+  --pillar-opacity: 0.24;
+}

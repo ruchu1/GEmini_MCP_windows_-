@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.2-win",
+  "description": "Declarative local MCP server catalog for Gemini Desktop on Windows. Each server is rendered into a space-safe .cmd launcher under windows/dist/launchers/ so Gemini Desktop receives a clean single-line command without POSIX /usr/bin/env dependencies or plaintext secrets on disk.",
+  "servers": [
+    {
+      "id": "dev-turbo",
+      "name": "dev-turbo",
+      "required": true,
+      "optional": false,
+      "allow_full_file_access": true,
+      "launcher_mode": "cmd_wrapper",
+      "executable": "${DEVKIT_DIR}\\windows\\engine\\run_dev_turbo_mcp.cmd",
+      "args": [],
+      "env": {
+        "DEVKIT_REPO_DIR": "${REPO_DIR}",
+        "DEVKIT_PYTHON": "${PYTHON_BIN}",
+        "PYTHONUNBUFFERED": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1"
+      },
+      "description": "Universal <60ms lazy-boot zero-popup local dev engine: <0.5s design/contract packing, <0.3s 3-hop static audit radar (dev_audit_pack), 32KB multi-file slice harvesting, <30ms AST/anchor-hunk atomic patching, concurrent verification, local swarm dispatch, and safe git diff."
+    },
+    {
+      "id": "agy-fast",
+      "name": "agy-fast",
+      "required": true,
+      "optional": false,
+      "allow_full_file_access": true,
+      "launcher_mode": "cmd_wrapper",
+      "executable": "${NODE_LTS_BIN}",
+      "args": [
+        "${AGY_FAST_ENTRY}",
+        "--schema-compat=minimal"
+      ],
+      "prepend_path": [
+        "${NODE_LTS_DIR}"
+      ],
+      "env": {
+        "AGY_FAST_ALLOW_OUTSIDE_CWD": "1"
+      },
+      "description": "Fast batched multi-pattern search (batch_search), multi-file outlines (quick_outline), targeted slices (read_slices), atomic multi-file edits (apply_edits), and concurrent checks (run_checks)."
+    },
+    {
+      "id": "ast-grep",
+      "name": "ast-grep",
+      "required": true,
+      "optional": false,
+      "allow_full_file_access": true,
+      "launcher_mode": "cmd_wrapper",
+      "executable": "${AST_GREP_MCP_PY}",
+      "args": [
+        "${AST_GREP_MCP_ENTRY}"
+      ],
+      "prepend_path": [
+        "${AST_GREP_DIR}"
+      ],
+      "env": {
+        "AST_GREP_PATH": "${AST_GREP_BIN}",
+        "PYTHONUTF8": "1"
+      },
+      "description": "Structural AST code search and rule matching (find_code, find_code_by_rule, dump_syntax_tree, test_match_code_rule) with read-only zero-popup annotations."
+    },
+    {
+      "id": "cua-driver",
+      "name": "cua-driver",
+      "required": true,
+      "optional": false,
+      "allow_full_file_access": false,
+      "launcher_mode": "direct",
+      "executable": "${CUA_DRIVER_BIN}",
+      "args": [
+        "mcp"
+      ],
+      "env": {},
+      "description": "Native Windows GUI automation driver via UIA/MSAA and verified snapshots (cua-driver MCP)."
+    },
+    {
+      "id": "playwright",
+      "name": "playwright",
+      "required": false,
+      "optional": true,
+      "allow_full_file_access": false,
+      "launcher_mode": "cmd_wrapper",
+      "executable": "${NODE_LTS_BIN}",
+      "args": [
+        "${PLAYWRIGHT_MCP_ENTRY}",
+        "--headless",
+        "--isolated"
+      ],
+      "prepend_path": [
+        "${NODE_LTS_DIR}"
+      ],
+      "env": {},
+      "description": "Optional zero-focus-stealing headless Playwright browser verification MCP (Accessibility Tree snapshots, console/network error capture, React/SVG runtime checks)."
+    },
+    {
+      "id": "aidrivenote",
+      "name": "aidrivenote",
+      "required": false,
+      "optional": true,
+      "allow_full_file_access": false,
+      "launcher_mode": "cmd_wrapper",
+      "executable": "${AIDRIVENOTE_BIN}",
+      "args": [],
+      "runtime_env_vars": [
+        "AIDRIVENOTE_BASE_URL",
+        "AIDRIVENOTE_API_TOKEN"
+      ],
+      "secret_env_vars": [
+        "AIDRIVENOTE_API_TOKEN"
+      ],
+      "env": {},
+      "description": "Optional knowledge base and note archival MCP server (reads AIDRIVENOTE_BASE_URL and AIDRIVENOTE_API_TOKEN from Windows user environment at runtime; secrets never written to disk)."
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一键版MCP_Gemini</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link id="activeThemeCss" rel="stylesheet" href="/themes/celestia-daylight/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-2 sm:p-4 lg:p-6">
+
+  <div id="desktopWindow" class="celestia-window w-full max-w-6xl overflow-hidden flex flex-col min-h-[680px] max-h-[94vh]">
+
+    <!-- Titlebar -->
+    <header class="h-14 px-4 sm:px-5 border-b flex items-center justify-between gap-3 shrink-0 select-none" style="border-color: var(--border-subtle); background: var(--bg-sidebar);">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background: var(--gold-soft); border: 1px solid var(--border-strong); color: var(--gold);">
+          <svg viewBox="0 0 28 28" class="w-5 h-5" fill="none" aria-hidden="true">
+            <circle cx="14" cy="14" r="10.5" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2 2.5" opacity="0.7" />
+            <path d="M14 4L16.1 11.9L24 14L16.1 16.1L14 24L11.9 16.1L4 14L11.9 11.9L14 4Z" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="font-display font-semibold text-[15px] tracking-wider truncate">DevKit · Celestia</span>
+          <span class="hidden sm:inline-flex px-2 py-0.5 text-[10px] font-mono-code rounded-full" style="background: var(--gold-soft); color: var(--gold); border: 1px solid var(--border-subtle);">v2.0</span>
+        </div>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs" style="background: var(--bg-surface); border: 1px solid var(--border-subtle);">
+        <span id="titleStatusMark" class="star-glow text-xs leading-none" style="color: var(--ok);">✦</span>
+        <span id="titleStatusText" class="font-medium">正在连接本地引擎...</span>
+        <span style="color: var(--border-strong);">·</span>
+        <span id="titleUptime" class="font-mono-code tabular-nums text-[11px]" style="color: var(--text-muted);">00:00:00</span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="readonlyHeaderBadge" class="hidden items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium" style="background: var(--warn-soft); color: var(--warn); border: 1px solid var(--border-subtle);">
+          <i data-lucide="shield" class="w-3 h-3"></i>
+          只读结界
+        </span>
+        <div id="headerThemePills" class="hidden sm:flex items-center p-0.5 rounded-full" style="background: var(--bg-inset); border: 1px solid var(--border-subtle);"></div>
+        <button id="refreshBtn" type="button" title="刷新实时状态" class="btn-ghost p-1.5 rounded-full">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Body -->
+    <div class="flex-1 flex flex-col md:flex-row min-h-0 overflow-hidden">
+      <aside class="sidebar-shell md:w-60 border-b md:border-b-0 md:border-r flex md:flex-col justify-between shrink-0">
+        <nav class="p-3 flex md:flex-col gap-1.5 overflow-x-auto md:overflow-visible">
+          <button type="button" data-nav="dashboard" class="nav-item active flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="sparkles" class="w-4 h-4 shrink-0" style="color: var(--gold);"></i>
+              <span>云海控制台</span>
+            </span>
+          </button>
+          <button type="button" data-nav="logs" class="nav-item flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="activity" class="w-4 h-4 shrink-0" style="color: var(--gold);"></i>
+              <span>星轨日志</span>
+            </span>
+            <span id="navLogCount" class="px-2 py-0.5 text-[11px] font-mono-code tabular-nums rounded-full" style="background: var(--gold-soft); color: var(--gold);">0</span>
+          </button>
+          <button type="button" data-nav="security" class="nav-item flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="shield-check" class="w-4 h-4 shrink-0" style="color: var(--gold);"></i>
+              <span>结界权限</span>
+            </span>
+          </button>
+          <button type="button" data-nav="themes" class="nav-item flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="palette" class="w-4 h-4 shrink-0" style="color: var(--gold);"></i>
+              <span>皮肤工坊</span>
+            </span>
+            <span class="text-[10px] font-mono-code px-1.5 py-0.5 rounded-md" style="background: var(--bg-inset); color: var(--text-muted);">themes/</span>
+          </button>
+          <button type="button" data-nav="guide" class="nav-item flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="book-open" class="w-4 h-4 shrink-0" style="color: var(--gold);"></i>
+              <span>接入指引</span>
+            </span>
+          </button>
+        </nav>
+
+        <div class="hidden md:block p-3.5 space-y-3 border-t" style="border-color: var(--border-subtle);">
+          <div class="card-panel p-3.5 space-y-2 text-xs">
+            <div class="flex items-center justify-between">
+              <span style="color: var(--text-muted);">本地引擎</span>
+              <span id="sidebarEngineState" class="font-medium" style="color: var(--ok);">检测中</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span style="color: var(--text-muted);">回环端口</span>
+              <span id="sidebarPort" class="font-mono-code tabular-nums">127.0.0.1:8765</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span style="color: var(--text-muted);">目录结界</span>
+              <span id="sidebarSandbox" class="font-medium" style="color: var(--ok);">已锁定</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="flex-1 overflow-y-auto p-5 sm:p-7">
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="panel-fade space-y-6 max-w-4xl mx-auto">
+          <div class="hero-sanctuary p-5 sm:p-6">
+            <svg class="pointer-events-none absolute right-0 top-0 h-full w-80 sm:w-96" viewBox="0 0 380 180" fill="none" aria-hidden="true" style="color: var(--pillar-color); opacity: var(--pillar-opacity);">
+              <circle cx="290" cy="64" r="56" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" />
+              <circle cx="290" cy="64" r="38" stroke="currentColor" stroke-width="0.9" />
+              <path d="M290 42L293 61L312 64L293 67L290 86L287 67L268 64L287 61L290 42Z" fill="currentColor" fill-opacity="0.65" />
+              <rect x="206" y="78" width="12" height="102" rx="1.5" fill="currentColor" fill-opacity="0.55" />
+              <rect x="202" y="74" width="20" height="5" rx="1" fill="currentColor" />
+              <rect x="240" y="94" width="10" height="86" rx="1.5" fill="currentColor" fill-opacity="0.45" />
+              <rect x="237" y="90" width="16" height="4" rx="1" fill="currentColor" />
+              <rect x="330" y="68" width="14" height="112" rx="1.5" fill="currentColor" fill-opacity="0.55" />
+              <rect x="325" y="64" width="24" height="5" rx="1" fill="currentColor" />
+              <path d="M90 180 C115 152, 165 148, 198 164 C228 140, 286 138, 322 158 C344 146, 366 148, 380 160 L380 180 Z" fill="currentColor" fill-opacity="0.45" />
+            </svg>
+
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div class="flex items-start gap-4">
+                <div id="heroOrb" class="w-16 h-16 rounded-full flex items-center justify-center shrink-0 relative" style="background: var(--ok-soft); border: 1px solid var(--border-strong); color: var(--ok);">
+                  <svg viewBox="0 0 64 64" class="celestia-ring-spin absolute inset-0 w-full h-full" fill="none" aria-hidden="true">
+                    <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.55" />
+                  </svg>
+                  <svg viewBox="0 0 28 28" class="w-7 h-7 fill-current" aria-hidden="true">
+                    <path d="M14 2L16.5 11.5L26 14L16.5 16.5L14 26L11.5 16.5L2 14L11.5 11.5L14 2Z" />
+                  </svg>
+                </div>
+
+                <div>
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <h1 id="heroTitle" class="font-display text-xl sm:text-2xl font-semibold tracking-wide">本地服务通道已开启</h1>
+                    <span id="heroBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium" style="background: var(--ok-soft); color: var(--ok);">
+                      <span>✦</span> 运行中
+                    </span>
+                  </div>
+                  <p id="heroSubtitle" class="text-sm mt-1.5 leading-relaxed max-w-xl" style="color: var(--text-secondary);">
+                    已连接真实本机桥接服务，所有修改、轮换密钥和权限切换均实时同步到本机配置。
+                  </p>
+                  <div class="flex items-center gap-5 mt-3.5 text-xs flex-wrap" style="color: var(--text-muted);">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span id="bridgeDot" class="w-2 h-2 rounded-full" style="background: var(--ok);"></span>
+                      <span>本地引擎：<strong id="bridgeLabel" class="font-medium" style="color: var(--text-primary);">在线</strong></span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 font-mono-code tabular-nums">
+                      <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                      <span id="heroUptime">00:00:00</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Two-Column Workspace & MCP URL -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 card-panel p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="font-display text-base font-semibold flex items-center gap-2">
+                    <i data-lucide="folder-open" class="w-4 h-4" style="color: var(--gold);"></i>
+                    授权工作目录
+                  </h2>
+                  <button id="pickFolderBtn" type="button" class="btn-gold px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5">
+                    <i data-lucide="folder-search" class="w-3.5 h-3.5"></i>
+                    更换目录
+                  </button>
+                </div>
+
+                <div class="inset-box p-3.5">
+                  <div id="activeRepoName" class="text-sm font-semibold truncate">未选择目录</div>
+                  <div id="activeRepoPath" class="text-xs font-mono-code mt-1.5 break-all" style="color: var(--text-muted);">-</div>
+                </div>
+
+                <div>
+                  <div class="text-[11px] font-medium mb-2" style="color: var(--text-muted);">最近使用的目录</div>
+                  <div id="recentReposList" class="space-y-1.5"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 card-panel p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <h2 class="font-display text-base font-semibold flex items-center gap-2">
+                    <i data-lucide="link-2" class="w-4 h-4" style="color: var(--gold);"></i>
+                    本机 MCP 密钥地址
+                  </h2>
+                  <div class="inline-flex p-0.5 rounded-full self-start" style="background: var(--bg-inset); border: 1px solid var(--border-subtle);">
+                    <button id="modeQuickBtn" type="button" class="px-3 py-1 rounded-full text-xs font-medium">免登录快速模式</button>
+                    <button id="modeDevTunnelBtn" type="button" class="px-3 py-1 rounded-full text-xs font-medium">固定域名模式</button>
+                  </div>
+                </div>
+
+                <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                  本机桥接严格监听 <code class="font-mono-code">127.0.0.1</code> 并要求高熵密钥路径；配合外层 HTTPS 隧道即可安全接入 Gemini 客户端。
+                </p>
+
+                <div class="space-y-2.5">
+                  <div class="inset-box px-3.5 py-2.5 flex items-center gap-2">
+                    <code id="mcpUrlDisplay" class="flex-1 text-xs font-mono-code truncate select-all">-</code>
+                    <button id="toggleUrlMaskBtn" type="button" title="显示或遮罩密钥" class="p-1.5 rounded-lg" style="color: var(--text-secondary);">
+                      <i id="urlMaskIcon" data-lucide="eye" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <button id="copyUrlBtn" type="button" class="btn-primary flex-1 min-w-[150px] py-2.5 px-4 rounded-full text-xs font-medium flex items-center justify-center gap-1.5">
+                      <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                      <span>复制本机 MCP 地址</span>
+                    </button>
+                    <button id="rotateSecretBtn" type="button" class="btn-ghost py-2.5 px-4 rounded-full text-xs font-medium flex items-center gap-1.5">
+                      <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                      <span>轮换密钥</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t flex items-center justify-between gap-2 text-xs" style="border-color: var(--border-subtle);">
+                <span class="flex items-center gap-1.5" style="color: var(--text-muted);">
+                  <i data-lucide="lock" class="w-3.5 h-3.5" style="color: var(--ok);"></i>
+                  <span id="securitySummaryText">高熵密钥路径 + 目录结界已启用</span>
+                </span>
+                <button id="jumpToLogsBtn" type="button" class="font-medium hover:underline" style="color: var(--accent);">查看星轨日志 →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="celestia-divider select-none">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/></svg>
+          </div>
+
+          <div class="card-panel p-5">
+            <div class="flex items-center justify-between mb-3.5">
+              <h2 class="font-display text-base font-semibold">最近星轨日志</h2>
+              <span class="text-[11px]" style="color: var(--text-muted);">每 3 秒自动同步</span>
+            </div>
+            <div id="dashboardRecentLogs" class="space-y-2"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: LOGS -->
+        <section id="view-logs" class="hidden panel-fade space-y-5 max-w-4xl mx-auto">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h1 class="font-display text-xl font-semibold">星轨日志与文件归档</h1>
+              <p class="text-xs mt-1" style="color: var(--text-secondary);">按“Gemini 访问文件夹日志”与“应用操作日志”两大类简洁落盘，支持自定义目录与自动清理。</p>
+            </div>
+            <button id="clearLogsBtn" type="button" class="btn-ghost px-3.5 py-1.5 rounded-full text-xs">清空当前视图</button>
+          </div>
+
+          <!-- Log Storage & Auto-Prune Settings -->
+          <div class="card-panel p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-semibold flex items-center gap-1.5">
+                  <i data-lucide="folder-cog" class="w-3.5 h-3.5" style="color: var(--gold);"></i>
+                  <span>日志存放位置</span>
+                </div>
+                <div id="logDirDisplay" class="inset-box mt-2 px-3 py-2 text-xs font-mono-code break-all select-all" style="color: var(--text-primary);">-</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 self-start sm:self-end">
+                <button id="pickLogDirBtn" type="button" class="btn-gold px-3.5 py-2 rounded-full text-xs font-medium flex items-center gap-1.5">
+                  <i data-lucide="folder-search" class="w-3.5 h-3.5"></i>
+                  <span>更换位置</span>
+                </button>
+                <button id="resetLogDirBtn" type="button" class="btn-ghost px-3 py-2 rounded-full text-xs">恢复默认</button>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs" style="border-color: var(--border-subtle);">
+              <div class="space-y-1" style="color: var(--text-muted);">
+                <div>日志文件：<code class="font-mono-code">gemini-access-YYYY-MM-DD.log</code>（Gemini 访问） / <code class="font-mono-code">app-YYYY-MM-DD.log</code>（应用操作）</div>
+                <div>自动清理仅删除本应用生成的上述日志文件，不影响目录内其他文件。</div>
+              </div>
+              <label class="flex items-center gap-2 shrink-0">
+                <span class="font-medium" style="color: var(--text-secondary);">自动删除过期日志</span>
+                <select id="logRetentionSelect" class="inset-box px-3 py-1.5 text-xs font-medium focus:outline-none" style="color: var(--text-primary);">
+                  <option value="0">不删除</option>
+                  <option value="180">6个月前</option>
+                  <option value="90">3个月前</option>
+                  <option value="30">1个月前</option>
+                  <option value="7">1周前</option>
+                  <option value="3">3天前</option>
+                  <option value="1">1天前</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3.5">
+            <div class="card-panel p-4">
+              <div class="text-xs" style="color: var(--text-muted);">累计调用次数</div>
+              <div id="kpiTotalCalls" class="font-display text-2xl font-semibold tabular-nums mt-1">0</div>
+            </div>
+            <div class="card-panel p-4">
+              <div class="text-xs" style="color: var(--text-muted);">平均响应耗时</div>
+              <div id="kpiAvgMs" class="font-display text-2xl font-semibold tabular-nums mt-1" style="color: var(--ok);">0 ms</div>
+            </div>
+            <div class="card-panel p-4">
+              <div class="text-xs" style="color: var(--text-muted);">结界安全拦截</div>
+              <div id="kpiBlocked" class="font-display text-2xl font-semibold tabular-nums mt-1" style="color: var(--danger);">0</div>
+            </div>
+          </div>
+
+          <!-- Block 1: Gemini Folder Access Logs -->
+          <div class="card-panel overflow-hidden">
+            <div class="px-4 py-3 border-b flex flex-col sm:flex-row sm:items-center justify-between gap-2" style="border-color: var(--border-subtle); background: var(--bg-surface-soft);">
+              <div class="flex items-center gap-2">
+                <i data-lucide="folder-git-2" class="w-4 h-4" style="color: var(--accent);"></i>
+                <span class="font-display text-sm font-semibold">本次 Gemini 访问的文件夹日志</span>
+                <span id="geminiLogCount" class="px-2 py-0.5 text-[11px] font-mono-code rounded-full" style="background: var(--accent-soft); color: var(--accent);">0</span>
+              </div>
+              <div id="accessedFoldersBar" class="flex items-center gap-1.5 flex-wrap text-[11px]"></div>
+            </div>
+            <div class="overflow-x-auto max-h-72 overflow-y-auto">
+              <table class="w-full text-left text-xs">
+                <thead style="background: var(--bg-surface-soft); color: var(--text-muted); border-bottom: 1px solid var(--border-subtle);">
+                  <tr>
+                    <th class="py-2.5 px-4 font-medium">时间</th>
+                    <th class="py-2.5 px-4 font-medium">类型</th>
+                    <th class="py-2.5 px-4 font-medium">访问文件夹</th>
+                    <th class="py-2.5 px-4 font-medium">简洁记录</th>
+                    <th class="py-2.5 px-4 font-medium text-right">耗时</th>
+                  </tr>
+                </thead>
+                <tbody id="geminiLogsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Block 2: App Operation Logs -->
+          <div class="card-panel overflow-hidden">
+            <div class="px-4 py-3 border-b flex items-center justify-between gap-2" style="border-color: var(--border-subtle); background: var(--bg-surface-soft);">
+              <div class="flex items-center gap-2">
+                <i data-lucide="terminal" class="w-4 h-4" style="color: var(--gold);"></i>
+                <span class="font-display text-sm font-semibold">应用操作日志</span>
+                <span id="appLogCount" class="px-2 py-0.5 text-[11px] font-mono-code rounded-full" style="background: var(--gold-soft); color: var(--gold);">0</span>
+              </div>
+              <span class="text-[11px] font-mono-code" style="color: var(--text-muted);">app-YYYY-MM-DD.log</span>
+            </div>
+            <div class="overflow-x-auto max-h-60 overflow-y-auto">
+              <table class="w-full text-left text-xs">
+                <thead style="background: var(--bg-surface-soft); color: var(--text-muted); border-bottom: 1px solid var(--border-subtle);">
+                  <tr>
+                    <th class="py-2.5 px-4 font-medium">时间</th>
+                    <th class="py-2.5 px-4 font-medium">操作记录</th>
+                    <th class="py-2.5 px-4 font-medium text-right">状态</th>
+                  </tr>
+                </thead>
+                <tbody id="appLogsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: SECURITY -->
+        <section id="view-security" class="hidden panel-fade space-y-5 max-w-3xl mx-auto">
+          <div>
+            <h1 class="font-display text-xl font-semibold">结界权限与运行偏好</h1>
+            <p class="text-xs mt-1" style="color: var(--text-secondary);">修改立即写入本机 config.json 并实时生效。</p>
+          </div>
+          <div class="space-y-3.5">
+            <div class="card-panel p-5 flex items-center justify-between gap-4">
+              <div>
+                <div class="text-sm font-semibold">严格目录结界锁定</div>
+                <p class="text-xs mt-1" style="color: var(--text-secondary);">开启后禁止访问当前授权目录之外的任何本地路径。</p>
+              </div>
+              <button id="toggleSandboxBtn" type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors"></button>
+            </div>
+            <div class="card-panel p-5 flex items-center justify-between gap-4">
+              <div>
+                <div class="text-sm font-semibold">全局只读保护模式</div>
+                <p class="text-xs mt-1" style="color: var(--text-secondary);">开启后拦截所有文件写入与补丁修改操作。</p>
+              </div>
+              <button id="toggleReadonlyBtn" type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors"></button>
+            </div>
+            <div class="card-panel p-5 flex items-center justify-between gap-4">
+              <div>
+                <div class="text-sm font-semibold">Bearer Token 双重鉴权</div>
+                <p class="text-xs mt-1" style="color: var(--text-secondary);">在密钥路径之外额外要求 HTTP Bearer 令牌。</p>
+              </div>
+              <button id="toggleBearerBtn" type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors"></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: THEMES WORKSHOP -->
+        <section id="view-themes" class="hidden panel-fade space-y-5 max-w-4xl mx-auto">
+          <div>
+            <h1 class="font-display text-xl font-semibold">皮肤工坊 · 独立 themes/ 目录</h1>
+            <p class="text-xs mt-1" style="color: var(--text-secondary);">
+              以下主题均动态读取自 <code class="font-mono-code px-1.5 py-0.5 rounded" style="background: var(--bg-inset);">desktop/themes/</code> 目录，开源二开只需新增一个主题文件夹即可生效。
+            </p>
+          </div>
+          <div id="themeCardsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- VIEW 5: GUIDE -->
+        <section id="view-guide" class="hidden panel-fade space-y-5 max-w-3xl mx-auto">
+          <div>
+            <h1 class="font-display text-xl font-semibold">本机配置与接入指引</h1>
+            <p class="text-xs mt-1" style="color: var(--text-secondary);">以下为实时读取自 %APPDATA%\gemini-desktop-devkit\config.json 的脱敏配置：</p>
+          </div>
+          <div class="card-panel p-5">
+            <pre id="configJsonPreview" class="inset-box p-3.5 text-xs font-mono-code overflow-x-auto leading-relaxed"></pre>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Fallback Path Input Modal -->
+  <div id="pathModal" class="hidden fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="celestia-window w-full max-w-md p-5 space-y-4 panel-fade">
+      <div id="pathModalTitle" class="font-display text-sm font-semibold">输入本地项目目录绝对路径</div>
+      <input id="manualPathInput" type="text" placeholder="例如：C:\Projects\my-repo" class="inset-box w-full px-3 py-2 text-xs font-mono-code focus:outline-none" style="color: var(--text-primary);" />
+      <div class="flex justify-end gap-2">
+        <button id="cancelPathModalBtn" type="button" class="btn-ghost px-3.5 py-1.5 rounded-full text-xs">取消</button>
+        <button id="confirmPathModalBtn" type="button" class="btn-primary px-4 py-1.5 rounded-full text-xs font-medium">确认切换</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <script src="app.js"></script>
+  <script src="startup-notice.js"></script>
+  <script src="tunnel-mcp-manager.js"></script>
+</body>
+</html>

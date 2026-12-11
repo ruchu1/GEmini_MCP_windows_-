@@ -1,0 +1,50 @@
+{
+  "project_name": "my-project",
+  "map_output": "docs/AI_MAP.md",
+  "skill_roots": [
+    ".claude/skills",
+    ".cursor/skills",
+    ".agents/skills"
+  ],
+  "doc_roots": [
+    "docs",
+    "README.md",
+    "AGENTS.md",
+    "CLAUDE.md"
+  ],
+  "ignore_dirs": [
+    ".git",
+    "node_modules",
+    ".venv",
+    "venv",
+    "dist",
+    "build",
+    "__pycache__",
+    ".next",
+    ".nuxt",
+    "target",
+    "coverage",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".tmp_agent",
+    "backups"
+  ],
+  "verify_lanes": {
+    "python_syntax": true,
+    "ruff_undefined": "ruff check --select F821 {py_files}",
+    "tsc": "npx tsc --noEmit",
+    "pytest": "pytest {pytest_args} -q",
+    "vitest": "npx vitest run {vitest_args}"
+  },
+  "guardrails": {
+    "max_new_file_lines": 1000,
+    "monolith_baseline": "",
+    "forbid_ts_any": true,
+    "check_ts_relative_imports": true
+  },
+  "hooks": {
+    "design_pack_cmd": "",
+    "audit_pack_cmd": "",
+    "verify_cmd": ""
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "celestia-daylight",
+  "name": "白昼 · 云海",
+  "shortName": "白昼",
+  "author": "gemini-desktop-devkit",
+  "version": "1.0.0",
+  "desc": "云海白玉玻璃、低饱和天空蓝与柔白米金细线，清透舒缓、零刺眼高纯度色。",
+  "swatches": ["#EDF4FC", "#FAF5E8", "#6FA6DC", "#B59B69"],
+  "defaultAccent": "#6FA6DC",
+  "defaultRadius": 18,
+  "entryCss": "tokens.css"
+}
